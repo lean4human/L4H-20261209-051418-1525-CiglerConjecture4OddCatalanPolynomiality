@@ -24,6 +24,30 @@
           "value": "若猜想成立，对每个奇数卷积幂和整数移位，每个行列式阶数余数类可由一个多项式和显式符号因子描述。"
         }
       },
+      "review": {
+        "boundary_cases": "The order is zero exactly when n=j=0 for the allowed powers. At n=0 the sign is one. Both j=0 and j=2k occur. Negative entries are zero at t<0, while t=0 gives coefficient one for each positive power.",
+        "correspondence": {
+          "conclusion": "For every permitted triple, one polynomial agrees at every n≥0 with the determinant of order (2k+1)n+j multiplied by (−1)^(nk). The polynomial may be zero and has no prescribed degree or leading coefficient.",
+          "correspondence": "Natural k, j, and n encode the source's nonnegative integer ranges. Each sequence value is rational. If a nonzero polynomial of degree d over a characteristic-zero extension gives these values, interpolation at 0 through d gives the unique polynomial in that extension with those values, with coefficients already in ℚ; the zero polynomial and the forward coefficient embedding also preserve the statement.",
+          "definitions": "The coefficient for t≥0 is the rational multiple of a binomial in equation (1), and the coefficient for t<0 is zero. The Hankel determinant uses row and column indices in Fin N, promotes both to integers and adds the shift m before looking up the coefficient.",
+          "hypotheses": "The odd branch inherits k≥1 and m∈ℤ from page 3 and adopts its own residue range 0≤j≤2k on page 4. Equations (2)–(3) and the paper's n≥0 examples include the initial n=0 value.",
+          "reviewer": "site-review-SvYjUmZmMTb5R57oygAgeeu8DVZoblDw6r-dSGlOwcY",
+          "scope": "Conjecture 4 includes separate even-power and odd-power assertions. This target implements the entire odd equation (17) with arbitrary integer shift. Equation (16) uses power 2k, a different step in matrix order and a different sign.",
+          "source_statement": "Johann Cigler, arXiv:2308.07642v2, Section 2, Conjecture 4, p. 3 for k and m and p. 4 for the odd residue range, equation (17), and the common polynomiality conclusion. Section 1, p. 1, equations (1)–(3) give the coefficients, shift, and initial index."
+        },
+        "dependencies": "The three imports supply Polynomial.eval, Nat.choose and Matrix.det over ℚ. Mathlib's det_fin_zero supplies the empty determinant. The frozen file elaborates under Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 with automatic implicit parameters disabled.",
+        "domains": "The power r, order N and k, j, n are natural numbers, with r=2k+1 positive in the proposition. The convolution index t and shift m are integers. Coefficients, determinants and polynomial evaluation are over ℚ.",
+        "evidence": {
+          "audit_sha256": "90edd52ec956ee6a9aac01b34c1afcca4b5a8c2d41ab6a5f03f9e37f3371daa6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7385e3a4bd96b3bb1fdb879718f0faffe446ac9945f5a97666d7febfca4efd96"
+        },
+        "nonvacuity": "At k=1 and m=0, j=0 and n=0 give the value one from the empty determinant. At the same k and m, j=2 and n=0 give determinant 1·9−3²=0. Negative shifts also occur, for example k=1, m=−1, j=1 and n=0.",
+        "preparer": "site-publication-99095a68f0ffed8085d1bc5552a7ab299df18770",
+        "reviewer": "site-review-SvYjUmZmMTb5R57oygAgeeu8DVZoblDw6r-dSGlOwcY",
+        "source_sha256": "be444b6b22267d05f87d20ca3ff2b268ac9a38472326a86ddd12ce5c9f6bbe3d",
+        "target_digest": "c42f54af23cb799f2db8004f994530b24411bead9e5167e9e04578b82a51820d"
+      },
       "source": {
         "authors": [
           "Johann Cigler"
@@ -34,7 +58,7 @@
         "revision": "99095a68f0ffed8085d1bc5552a7ab299df18770",
         "sha256": "be444b6b22267d05f87d20ca3ff2b268ac9a38472326a86ddd12ce5c9f6bbe3d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c42f54af23cb799f2db8004f994530b24411bead9e5167e9e04578b82a51820d"
     }
   }
