@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer $r\\ge1$, let $C_{r,t}$ be the coefficient of degree $t$ in the $r$th power of the Catalan generating function, extended by zero at negative indices. Equation (1) gives its values.\n\n$$\nC_{r,t}=\\begin{cases}\n\\dfrac{r}{2t+r}\\binom{2t+r}{t},&t\\ge0,\\\\\n0,&t<0.\n\\end{cases}\n$$",
+      "id": "catalan-convolution-coefficients",
+      "lean_fragment": "def CiglerConjecture4Odd.catalanPowerCoeff (r : ℕ) (t : ℤ) : ℚ :=\n  if 0 ≤ t then\n    (r : ℚ) / (2 * (t.toNat : ℚ) + r) * ((2 * t.toNat + r).choose t.toNat : ℚ)\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m\\in\\mathbb Z$ and $N\\in\\mathbb Z_{\\ge0}$, define the shifted Hankel determinant by\n\n$$\nD_{r,m}(N)=\\det\\bigl(C_{r,i+j+m}\\bigr)_{0\\le i,j<N},\n\\qquad D_{r,m}(0)=1.\n$$",
+      "id": "shifted-hankel-and-empty-order",
+      "lean_fragment": "def CiglerConjecture4Odd.shiftedHankel (r : ℕ) (m : ℤ) (N : ℕ) : ℚ :=\n  (Matrix.of fun i j : Fin N =>\n    CiglerConjecture4Odd.catalanPowerCoeff r ((i : ℤ) + j + m)).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $k\\ge1$, every integer residue $0\\le j\\le 2k$, and every integer shift $m$, does there exist a polynomial $P_{k,m,j}\\in\\mathbb Q[X]$ satisfying the following identity?",
+      "id": "odd-power-parameter-range",
+      "lean_fragment": "  ∀ (k j : ℕ) (m : ℤ), 1 ≤ k → j ≤ 2 * k →\n    ∃ P : Polynomial ℚ, ∀ n : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_{k,m,j}(n)=(-1)^{nk}D_{2k+1,m}\\bigl((2k+1)n+j\\bigr)\n\\qquad(n\\in\\mathbb Z_{\\ge0}).",
+      "id": "signed-odd-residue-sequence",
+      "lean_fragment": "    ∃ P : Polynomial ℚ, ∀ n : ℕ,\n      P.eval (n : ℚ) =\n        (-1 : ℚ) ^ (n * k) * CiglerConjecture4Odd.shiftedHankel (2 * k + 1) m ((2 * k + 1) * n + j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The polynomial may be zero. A single polynomial must work for all $n\\ge0$ at each fixed $(k,m,j)$.",
+      "id": "one-polynomial-for-all-orders",
+      "lean_fragment": "    ∃ P : Polynomial ℚ, ∀ n : ℕ,\n      P.eval (n : ℚ) =\n        (-1 : ℚ) ^ (n * k) * CiglerConjecture4Odd.shiftedHankel (2 * k + 1) m ((2 * k + 1) * n + j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-99095a68f0ffed8085d1bc5552a7ab299df18770",
+  "reading": {
+    "en": {
+      "contribution": "For each odd power 2k+1 with k≥1, each integer shift, and each residue modulo 2k+1, one rational polynomial would give every sign-corrected determinant in that class, including its first term.",
+      "credit": "Johann Cigler posed the odd-power polynomiality assertion in Conjecture 4, equation (17), of arXiv:2308.07642v2 (2023). His Theorem 3 credits Johann Cigler and Christian Krattenthaler (2011), Corollaries 12–13, for the determinant evaluations at shifts −k and 1−k. The fixed TrureTuring theorem CiglerEleven.result supplies the explicit residue-k polynomial at shifts 1−k through 2. Shane Chern and Wenle Shi, arXiv:2608.27208v1, Theorems 1.6–1.9, give restricted-shift results after specialization. At shift 2−k, their Theorem 1.8 together with the residue-k evaluation gives all residues.",
+      "motivation": "The conjecture organizes the Hankel determinants of odd Catalan convolution powers by matrix-order residue class and removes the alternating sign prescribed by Cigler.",
+      "statement": "For every integer $k\\ge1$, every integer residue $0\\le j\\le 2k$, and every integer shift $m$, does there exist a polynomial $P_{k,m,j}\\in\\mathbb Q[X]$ satisfying the following identity?\n\n$$\nP_{k,m,j}(n)=(-1)^{nk}D_{2k+1,m}\\bigl((2k+1)n+j\\bigr)\n\\qquad(n\\in\\mathbb Z_{\\ge0}).\n$$",
+      "title": "Cigler’s Conjecture 4 on polynomiality for odd Catalan convolution powers"
+    },
+    "zh": {
+      "contribution": "对每个至少为三的奇次幂、每个整数移位和每个阶数余数类，猜想断言同一个有理系数多项式给出该类所有经符号校正的行列式值，包含首项。",
+      "credit": "Johann Cigler 在 2023 年预印本 arXiv:2308.07642v2 的猜想 4 式（17）提出奇次幂多项式性。他在定理 3 将移位 −k 和 1−k 的求值归功于 Johann Cigler 与 Christian Krattenthaler（2011 年）的推论 12–13。固定的 TrureTuring 声明 CiglerEleven.result 给出余数 k 在移位 1−k 至 2 的显式多项式。 Shane Chern 与 Wenle Shi 的 arXiv:2608.27208v1 定理 1.6–1.9 经特化给出受限移位的结果。移位 2−k 时，其定理 1.8 与余数 k 的求值合起来覆盖全部余数。",
+      "motivation": "Cigler 按行列式阶数的余数类研究卡塔兰数奇次卷积幂的 Hankel 行列式，并用显式符号因子校正序列。",
+      "statement": "对每个整数 $k\\ge1$、每个整数余数 $0\\le j\\le 2k$ 及任意整数移位 $m$，是否存在多项式 $P_{k,m,j}\\in\\mathbb Q[X]$，使下式成立？\n\n$$\nP_{k,m,j}(n)=(-1)^{nk}D_{2k+1,m}\\bigl((2k+1)n+j\\bigr)\n\\qquad(n\\in\\mathbb Z_{\\ge0}).\n$$",
+      "title": "Cigler 猜想 4 的奇次幂部分（卡塔兰卷积幂的 Hankel 行列式多项式性）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-051418-1525-CiglerConjecture4OddCatalanPolynomiality",
+  "review_scope": {
+    "boundary_cases": "The order is zero exactly when n=j=0 for the allowed powers. At n=0 the sign is one. Both j=0 and j=2k occur. Negative entries are zero at t<0, while t=0 gives coefficient one for each positive power.",
+    "correspondence": {
+      "conclusion": "For every permitted triple, one polynomial agrees at every n≥0 with the determinant of order (2k+1)n+j multiplied by (−1)^(nk). The polynomial may be zero and has no prescribed degree or leading coefficient.",
+      "correspondence": "Natural k, j, and n encode the source's nonnegative integer ranges. Each sequence value is rational. If a nonzero polynomial of degree d over a characteristic-zero extension gives these values, interpolation at 0 through d gives the unique polynomial in that extension with those values, with coefficients already in ℚ; the zero polynomial and the forward coefficient embedding also preserve the statement.",
+      "definitions": "The coefficient for t≥0 is the rational multiple of a binomial in equation (1), and the coefficient for t<0 is zero. The Hankel determinant uses row and column indices in Fin N, promotes both to integers and adds the shift m before looking up the coefficient.",
+      "hypotheses": "The odd branch inherits k≥1 and m∈ℤ from page 3 and adopts its own residue range 0≤j≤2k on page 4. Equations (2)–(3) and the paper's n≥0 examples include the initial n=0 value.",
+      "reviewer": "site-review-SvYjUmZmMTb5R57oygAgeeu8DVZoblDw6r-dSGlOwcY",
+      "scope": "Conjecture 4 includes separate even-power and odd-power assertions. This target implements the entire odd equation (17) with arbitrary integer shift. Equation (16) uses power 2k, a different step in matrix order and a different sign.",
+      "source_statement": "Johann Cigler, arXiv:2308.07642v2, Section 2, Conjecture 4, p. 3 for k and m and p. 4 for the odd residue range, equation (17), and the common polynomiality conclusion. Section 1, p. 1, equations (1)–(3) give the coefficients, shift, and initial index."
+    },
+    "dependencies": "The three imports supply Polynomial.eval, Nat.choose and Matrix.det over ℚ. Mathlib's det_fin_zero supplies the empty determinant. The frozen file elaborates under Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 with automatic implicit parameters disabled.",
+    "domains": "The power r, order N and k, j, n are natural numbers, with r=2k+1 positive in the proposition. The convolution index t and shift m are integers. Coefficients, determinants and polynomial evaluation are over ℚ.",
+    "nonvacuity": "At k=1 and m=0, j=0 and n=0 give the value one from the empty determinant. At the same k and m, j=2 and n=0 give determinant 1·9−3²=0. Negative shifts also occur, for example k=1, m=−1, j=1 and n=0.",
+    "preparer": "site-publication-99095a68f0ffed8085d1bc5552a7ab299df18770",
+    "reviewer": "site-review-SvYjUmZmMTb5R57oygAgeeu8DVZoblDw6r-dSGlOwcY",
+    "source_sha256": "be444b6b22267d05f87d20ca3ff2b268ac9a38472326a86ddd12ce5c9f6bbe3d",
+    "target_digest": "c42f54af23cb799f2db8004f994530b24411bead9e5167e9e04578b82a51820d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johann Cigler"
+    ],
+    "locator": "arXiv:2308.07642v2, §2, Conjecture 4, hypotheses on p. 3 and odd-power equation (17) and polynomiality on p. 4. 第 2 节第 3 页猜想 4 的量词，以及第 4 页奇次幂式 (17) 与多项式性断言。",
+    "path": "README.md",
+    "prior_credit": "Johann Cigler posed the arbitrary-shift polynomiality assertion. In Theorem 3, equations (12)–(13), he credits Cigler and Christian Krattenthaler (2011), Corollaries 12–13, for the evaluations that imply polynomiality in every residue at m=−k and m=1−k. TrureTuring proved the explicit Conjecture 11 formula at j=k and 1−k≤m≤2 in CiglerEleven.result. After sign correction this is a polynomial in n. Chern and Shi (2026), Theorems 1.6–1.9 at b=1 and c=−2, give additional restricted-shift cases and a relation at m=2−k. Together with the TrureTuring formula at j=k, the relation and explicit evaluations give polynomiality at every residue for m=2−k.",
+    "revision": "99095a68f0ffed8085d1bc5552a7ab299df18770",
+    "sha256": "be444b6b22267d05f87d20ca3ff2b268ac9a38472326a86ddd12ce5c9f6bbe3d"
+  },
+  "source_digest": "be444b6b22267d05f87d20ca3ff2b268ac9a38472326a86ddd12ce5c9f6bbe3d",
+  "sources": {
+    "README.md": {
+      "sha256": "be444b6b22267d05f87d20ca3ff2b268ac9a38472326a86ddd12ce5c9f6bbe3d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Eval.Defs\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\n/-- The coefficient of degree `t` in the `r`th Catalan power, extended by zero. -/\ndef CiglerConjecture4Odd.catalanPowerCoeff (r : ℕ) (t : ℤ) : ℚ :=\n  if 0 ≤ t then\n    (r : ℚ) / (2 * (t.toNat : ℚ) + r) * ((2 * t.toNat + r).choose t.toNat : ℚ)\n  else 0\n\n/-- The Hankel determinant of order `N` with integer shift `m`. -/\ndef CiglerConjecture4Odd.shiftedHankel (r : ℕ) (m : ℤ) (N : ℕ) : ℚ :=\n  (Matrix.of fun i j : Fin N =>\n    CiglerConjecture4Odd.catalanPowerCoeff r ((i : ℤ) + j + m)).det\n\n/-- Cigler's Conjecture 4 for odd Catalan convolution powers, equation (17). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k j : ℕ) (m : ℤ), 1 ≤ k → j ≤ 2 * k →\n    ∃ P : Polynomial ℚ, ∀ n : ℕ,\n      P.eval (n : ℚ) =\n        (-1 : ℚ) ^ (n * k) * CiglerConjecture4Odd.shiftedHankel (2 * k + 1) m ((2 * k + 1) * n + j)\n",
+    "state": "preparing",
+    "target_digest": "c42f54af23cb799f2db8004f994530b24411bead9e5167e9e04578b82a51820d"
+  },
+  "target_id": "proposition"
+}

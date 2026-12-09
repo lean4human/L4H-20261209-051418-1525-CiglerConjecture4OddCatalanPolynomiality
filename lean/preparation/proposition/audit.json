@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At t=−1 the test fails and the value is zero. At t=0 the fraction is r/r and the binomial coefficient is one.",
+      "clause": "catalan-convolution-coefficients",
+      "conclusion": "The two branches give the exact coefficient of the positive Catalan convolution power at a nonnegative index and zero at a negative index.",
+      "definitions": "Nat.choose uses the upper index 2*t.toNat+r and lower index t.toNat in the nonnegative branch. The prefactor r/(2t+r) is computed in ℚ.",
+      "dependencies": "Natural binomial coefficients and the natural-to-rational cast are used after checking the integer index, so there is no natural-number division.",
+      "hypotheses": "Every call from equation (17) has r=2k+1≥3. On the branch 0≤t, Int.toNat represents the original integer and 2t+r is strictly positive.",
+      "nonvacuity": "At r=3 the coefficients at indices −1, 0, 1 and 2 are respectively 0, 1, 3 and 9, exhibiting both sides of the index condition.",
+      "quantifiers": "The paper defines the coefficient for each positive integer power and every integer index once negative indices have been assigned zero.",
+      "scope_and_credit": "This is equation (1) and the immediately following zero-extension convention on page 1 of Cigler's preprint. He cites Concrete Mathematics for the formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N=0, Fin 0 has no elements, so the determinant is one by Matrix.det_fin_zero. At N=1 the only entry is the coefficient at m.",
+      "clause": "shifted-hankel-and-empty-order",
+      "conclusion": "Matrix.det computes Cigler's D_{r,m}(N) from the indicated shifted Hankel entries, using exactly the source's row and column range.",
+      "definitions": "Each entry uses (i : ℤ) + j + m. The coercion of j gives an integer as well, so negative moment indices reach the coefficient test.",
+      "dependencies": "Matrix.of turns the entry function on Fin N into a matrix. Matrix.det and Matrix.det_fin_zero implement the ordinary and empty determinants over ℚ.",
+      "hypotheses": "The determinant is square over ℚ, with exactly N row indices and N column indices. The shift requires no lower bound.",
+      "nonvacuity": "At r=3 and N=1, shifts −1, 0 and 1 give determinants 0, 1 and 3, so the signed shift changes the matrix entry as specified.",
+      "quantifiers": "For every integer shift m and natural order N, the row and column indices vary independently over Fin N.",
+      "scope_and_credit": "Equation (2) and the following convention on page 1 of Cigler's preprint explicitly index from zero and permit every integer shift.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1, the admissible residues are 0, 1 and 2. At every k≥1, both j=0 and j=2k satisfy the Lean hypotheses.",
+      "clause": "odd-power-parameter-range",
+      "conclusion": "For each triple with the original odd range, the proposition requires a witness for its entire sequence and admits both endpoints of the residue interval.",
+      "definitions": "The condition j≤2*k on the natural binder is precisely membership in the complete set of residues modulo 2k+1.",
+      "dependencies": "Natural order and multiplication give the bounded residue range directly. Int is used for the shift, so the same proposition applies on both sides of zero.",
+      "hypotheses": "The implications enforce k≥1 and the upper endpoint j≤2k. Nonnegativity of j is supplied by its natural type, while m is unbounded.",
+      "nonvacuity": "For k=1, j=2, m=−1 the hypotheses hold and give orders 2, 5, 8 and onward, demonstrating a valid negative-shift endpoint case.",
+      "quantifiers": "The outer quantifiers range over every k and j in ℕ and every m in ℤ, and the witness can depend on all three.",
+      "scope_and_credit": "The k and m quantifiers come from page 3 and the odd residue interval immediately precedes equation (17) on page 4. Equation (16) has its own even residue interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n=0 value has sign one and matrix order j. For odd k and odd n the sign is negative, and for even k it is always positive.",
+      "clause": "signed-odd-residue-sequence",
+      "conclusion": "Evaluation at the rational image of n equals the sign-corrected shift-m determinant in equation (17) at exactly that matrix order.",
+      "definitions": "The rational sign base is −1 and its natural exponent is n*k. The determinant uses convolution power 2*k+1 at order (2*k+1)*n+j.",
+      "dependencies": "Rational exponentiation by a natural exponent gives the parity sign, and polynomial evaluation and the determinant use the same coefficient field.",
+      "hypotheses": "Since k≥1, 2k+1 is positive, and j≤2k makes every sampled order belong to the indicated residue class. Integer m is passed through unchanged.",
+      "nonvacuity": "At k=1, m=0, j=0 and n=1, the paper lists D_{3,0}(3)=−1, so the factor (−1) gives signed value one.",
+      "quantifiers": "The equality holds at every natural n after k, j, m and the polynomial have been selected. This includes all indices in the stated progression.",
+      "scope_and_credit": "The power, shift, sign exponent and determinant order are those printed in Johann Cigler's equation (17). The sequence convention in equation (3) starts at zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality includes n=0. At j=0 this forces P(0)=1, whereas for residues whose sequence vanishes identically the zero polynomial is allowed.",
+      "clause": "one-polynomial-for-all-orders",
+      "conclusion": "The signed sequence is exactly polynomial on the whole of ℕ. Over a characteristic-zero extension, values at d+1 distinct integers reconstruct any degree-d witness over ℚ by rational Lagrange interpolation.",
+      "definitions": "Polynomial ℚ is a finite sum with rational coefficients. Polynomial.eval sends a natural n through the rational embedding before evaluating.",
+      "dependencies": "Polynomial evaluation uses the characteristic-zero field ℚ, whose distinct natural images make each interpolation denominator nonzero.",
+      "hypotheses": "No degree, leading coefficient, or nonzero premise is imposed in Conjecture 4. The allowed triple is fixed throughout evaluation.",
+      "nonvacuity": "For m=−k, Theorem 3 gives the zero polynomial at j=1 and the constant polynomial one at j=0, demonstrating two distinct allowed evaluations.",
+      "quantifiers": "The existential polynomial appears outside the universal n binder, so all sample values for a fixed triple must come from the same witness.",
+      "scope_and_credit": "The common concluding sentence after equation (17) asserts polynomiality. The later conjectures give more specific formulas, degrees or leading coefficients for separate parameter ranges.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7385e3a4bd96b3bb1fdb879718f0faffe446ac9945f5a97666d7febfca4efd96",
+  "repository": "lean4human/L4H-20261209-051418-1525-CiglerConjecture4OddCatalanPolynomiality",
+  "reviewer_operation": "site-review-SvYjUmZmMTb5R57oygAgeeu8DVZoblDw6r-dSGlOwcY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The freeze covers the full odd-power assertion of Conjecture 4. Page 3 supplies k≥1 and the unrestricted integer shift, and page 4 replaces the residue interval by 0 through 2k before equation (17). The exponent nk and determinant order (2k+1)n+j are both retained. The final words “are polynomials in n” are encoded by choosing a single polynomial before binding every n≥0. Equations (1)–(3) specify the moments, negative indices, Hankel matrix and order-zero convention. Rational interpolation justifies the coefficient field without further restrictions. The independently numbered even-power equation (16) is a separate target.",
+  "source_digest": "be444b6b22267d05f87d20ca3ff2b268ac9a38472326a86ddd12ce5c9f6bbe3d",
+  "target_id": "proposition"
+}
